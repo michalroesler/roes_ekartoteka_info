@@ -23,15 +23,31 @@
       <li><strong>Accounting information:</strong> apartment-account identifiers, previous-month administration charges, current balances, and reading timestamps from the authorized property accounting portal.</li>
       <li><strong>Notification configuration:</strong> the authorized sender and designated recipient addresses, billing period, payment instructions, and language setting needed to compose notifications and reminders.</li>
       <li><strong>Google authorization:</strong> OAuth access and refresh tokens and application credentials, required to authenticate calls on behalf of the consenting Gmail account holder.</li>
-      <li><strong>Gmail sending records:</strong> message identifiers, headers, labels, timestamps, and sending status relevant to the application's own notifications. The metadata permission technically covers mailbox-wide metadata; the application is designed to restrict its inspection to what is needed for sending reconciliation. It will not request existing message bodies or attachments.</li>
+      <li><strong>Gmail sending records:</strong> message identifiers, headers, labels, timestamps, and sending status relevant to the application's own notifications. The metadata permission technically covers mailbox-wide metadata; the application is designed to restrict its inspection to what is needed for sending reconciliation. The initial release does not need or intend to retrieve existing message bodies or attachments. Other registered permissions, if actually requested and granted, can provide broader access, as described below.</li>
     </ul>
   </section>
-  <section><h2>3. Google permissions</h2>
+  <section id="google-permissions"><h2>3. Google permissions</h2>
+    <p>The following inventory reflects the Gmail scopes registered in the Google Cloud project's Data access configuration as of 24 December 2026. Registration alone does not grant the application these permissions. Actual access depends on the scopes requested by the program, the account holder's consent, and Google's authorization and verification requirements.</p>
+    <h3>Permissions planned for the initial release (v0.01)</h3>
     <ul>
-      <li><code>https://www.googleapis.com/auth/gmail.send</code> — to send monthly administration fee notifications, authorized tests, and payment reminders.</li>
-      <li><code>https://www.googleapis.com/auth/gmail.metadata</code> — to inspect relevant headers, labels, and identifiers when resolving uncertain sends and preventing duplicate messages.</li>
+      <li><code>https://www.googleapis.com/auth/gmail.send</code> (sensitive) — send monthly administration fee notifications, authorized tests, and payment reminders on behalf of the consenting sender.</li>
+      <li><code>https://www.googleapis.com/auth/gmail.metadata</code> (restricted) — inspect relevant headers, labels, timestamps, and message identifiers to reconcile uncertain sending outcomes and prevent duplicates; this permission does not grant access to message bodies.</li>
     </ul>
-    <p>Each sender must explicitly authorize access through Google's OAuth consent screen. No Google account passwords are collected by the application. Any additional Google permission or materially different data use must be disclosed before it is requested.</p>
+    <h3>Other registered permissions — not required or planned for v0.01</h3>
+    <p>These additional scopes are currently listed in the project configuration. The descriptions below explain their authority if requested and granted; they are not claims of implemented functionality or existing authorization. No additional access is necessary for the agreed initial release.</p>
+    <ul>
+      <li><code>https://www.googleapis.com/auth/gmail.labels</code> (non-sensitive) — view and manage mailbox labels.</li>
+      <li><code>https://www.googleapis.com/auth/gmail.labels.create</code> (non-sensitive) — create new mailbox labels.</li>
+      <li><code>https://www.googleapis.com/auth/gmail.send.self</code> (sensitive) — send a message to the authenticated account itself.</li>
+      <li><code>https://www.googleapis.com/auth/gmail.drafts.create</code> (sensitive) — create new email drafts.</li>
+      <li><code>https://www.googleapis.com/auth/gmail.compose</code> (restricted) — manage drafts and send messages.</li>
+      <li><code>https://www.googleapis.com/auth/gmail.drafts</code> (restricted) — access, create, send, update and permanently delete draft messages, including their contents.</li>
+      <li><code>https://www.googleapis.com/auth/gmail.modify</code> (restricted) — broad access to read mailbox messages and attachments, compose and send emails, and modify mailbox contents, including labels and moving messages to Trash; it does not permit immediate permanent deletion of ordinary messages.</li>
+      <li><code>https://www.googleapis.com/auth/gmail.insert</code> (restricted) — insert messages into the authenticated user's mailbox.</li>
+    </ul>
+    <p>In particular, <code>gmail.modify</code>, <code>gmail.compose</code>, and <code>gmail.drafts</code> can expose email or draft content well beyond the limited metadata needed for sending reconciliation. The initial release is not designed to use those additional permissions, inspect unrelated message content or attachments, modify unrelated emails, manage existing drafts, or insert messages.</p>
+    <p>The application must use only the least-privileged scopes required for its actual features. Before requesting Google authorization for production, the registered scope list and the scopes requested by the program must be aligned with the implemented functionality, consistent with <a href="https://developers.google.com/identity/protocols/oauth2/policies">Google's OAuth 2.0 policies</a>. Any future feature that genuinely requires an additional permission must be disclosed, justified, and authorized before use, and verified where applicable.</p>
+    <p>Each sender must explicitly authorize access through Google's OAuth consent screen. No Google account passwords are collected by the application.</p>
   </section>
   <section><h2>4. Use and sharing</h2>
     <p>Data is used to retrieve and validate amounts, record accounting checks, create and deliver configured notifications, monitor settlement, prevent duplicate messages, and diagnose operational failures.</p>

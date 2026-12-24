@@ -28,8 +28,9 @@
 </section>
 <section class="section" aria-labelledby="authorization">
   <h2 id="authorization">Google account authorization</h2>
-  <p>The application requests Gmail sending permission and limited message metadata access only from consenting account holders. It does not need to read existing email bodies, access bank accounts, or execute bank transfers. Google authorization is separate from this informational website; there is no sign-in form here.</p>
-  <p>For more information about access, storage, and revocation of permissions, see the <a href="privacy.html">Privacy policy</a>.</p>
+  <p>The initial release is designed to request two Gmail permissions from consenting account holders: sending email (<code>gmail.send</code>) and inspecting limited message metadata (<code>gmail.metadata</code>) to reconcile uncertain deliveries. It does not need existing email bodies, attachments, bank account access or bank transfers.</p>
+  <p>The Google Cloud project currently also lists permissions for managing or creating labels, sending mail to oneself, creating and managing drafts, modifying mailbox contents, and inserting messages. These are registered permissions, not confirmation that they have been granted to the application or used. The additional permissions are not required for the initial release, and the application is not designed to request them without a specific, disclosed feature and a new authorization where needed.</p>
+  <p>Google authorization is separate from this informational website; there is no sign-in form here. See the <a href="privacy.html#google-permissions">complete scope inventory in the privacy policy</a> for the distinction between the permissions registered in the project and those the initial release plans to use.</p>
 </section>
 <section class="section" aria-labelledby="contact">
   <h2 id="contact">Contact</h2>
