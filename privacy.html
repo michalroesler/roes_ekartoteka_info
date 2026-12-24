@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How roes_ekartoteka is designed to use, protect, retain, and delete application and Google user data.">
+  <title>Privacy policy — roes_ekartoteka</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="./">roes_ekartoteka</a><ul><li><a href="./">Home</a></li><li><a href="privacy.html" aria-current="page">Privacy policy</a></li></ul></nav></header>
+<main class="wrap">
+<article class="doc">
+  <p class="eyebrow">roes_ekartoteka</p>
+  <h1>Privacy policy</h1>
+  <p class="small">Last updated: 24 December 2026</p>
+  <p>This policy describes the planned operation of roes_ekartoteka, an independent application under development for apartment administration fee notifications. The public website is informational; it does not connect to your Gmail account or request account credentials.</p>
+  <section><h2>1. Operator and contact</h2>
+    <p>The application is maintained by Michał Roesler. For privacy, support, or permission requests, contact <a href="mailto:spinn2046@gmail.com">spinn2046@gmail.com</a>.</p>
+  </section>
+  <section><h2>2. Information the automation accesses</h2>
+    <ul>
+      <li><strong>Accounting information:</strong> apartment-account identifiers, previous-month administration charges, current balances, and reading timestamps from the authorized property accounting portal.</li>
+      <li><strong>Notification configuration:</strong> the authorized sender and designated recipient addresses, billing period, payment instructions, and language setting needed to compose notifications and reminders.</li>
+      <li><strong>Google authorization:</strong> OAuth access and refresh tokens and application credentials, required to authenticate calls on behalf of the consenting Gmail account holder.</li>
+      <li><strong>Gmail sending records:</strong> message identifiers, headers, labels, timestamps, and sending status relevant to the application's own notifications. The metadata permission technically covers mailbox-wide metadata; the application is designed to restrict its inspection to what is needed for sending reconciliation. It will not request existing message bodies or attachments.</li>
+    </ul>
+  </section>
+  <section><h2>3. Google permissions</h2>
+    <ul>
+      <li><code>https://www.googleapis.com/auth/gmail.send</code> — to send monthly administration fee notifications, authorized tests, and payment reminders.</li>
+      <li><code>https://www.googleapis.com/auth/gmail.metadata</code> — to inspect relevant headers, labels, and identifiers when resolving uncertain sends and preventing duplicate messages.</li>
+    </ul>
+    <p>Each sender must explicitly authorize access through Google's OAuth consent screen. No Google account passwords are collected by the application. Any additional Google permission or materially different data use must be disclosed before it is requested.</p>
+  </section>
+  <section><h2>4. Use and sharing</h2>
+    <p>Data is used to retrieve and validate amounts, record accounting checks, create and deliver configured notifications, monitor settlement, prevent duplicate messages, and diagnose operational failures.</p>
+    <p>Notifications are sent to the configured recipient through Gmail. The planned cloud execution service is GitHub Actions; Google services provide Gmail and restricted-access Google Sheets for the operational history. Only data necessary for these functions will be processed or transferred to these services with the account holder's authorization. Data may also be disclosed where required by applicable law or for necessary security purposes.</p>
+    <p>Google user data is not sold, used for advertising, profiling, credit decisions, or training general-purpose AI models. The production automation is designed to run deterministic code, not to transmit mailbox data to an AI model.</p>
+    <p>The application is designed not to permit human review of Google user data except with documented consent for the specific data, when necessary for security, or when required by applicable law. The use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> and the <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace user data and developer policy</a>, including Limited Use requirements.</p>
+  </section>
+  <section><h2>5. Storage and security</h2>
+    <p>Production credentials are intended to be kept in GitHub Actions Secrets or another access-controlled secret store, separate from the public website and source code. Access to operational records will be limited to authorized persons, and network transfers will use HTTPS. The application is designed to avoid including passwords, OAuth tokens, or unnecessary mailbox metadata in logs.</p>
+    <p>Private balance and email history records may include billing periods, recorded amounts, recipient addresses, delivery status, timestamps, and message identifiers. The application will avoid retaining unrelated mailbox data. The public website will never be used to store or display operational records.</p>
+  </section>
+  <section><h2>6. Retention and deletion</h2>
+    <p>Records will be retained only as long as needed for notification history, duplicate prevention, accounting administration, security, and applicable recordkeeping obligations. Authorization credentials are kept while the account remains connected and access is needed. When no longer needed, application-controlled credentials and unnecessary records should be removed. Service-provider logs, backups, and messages in recipient mailboxes may have separate retention periods.</p>
+    <p>To request access to, correction of, or deletion of data controlled by the application, contact the operator at the address above. Requests will be considered subject to applicable law and any necessary recordkeeping obligations.</p>
+  </section>
+  <section><h2>7. Revoking Google access</h2>
+    <p>Authorized account holders can withdraw access at any time using their <a href="https://myaccount.google.com/connections">Google Account connections settings</a> by selecting roes_ekartoteka and removing its access. This prevents future authorized requests; it does not automatically erase previously delivered messages or operational records. Contact the operator to disconnect the corresponding account and request deletion of retained data.</p>
+  </section>
+  <section><h2>8. Public website</h2>
+    <p>This informational site uses no application cookies, analytics scripts, advertising trackers, forms, or embedded third-party services. It is hosted by GitHub Pages; GitHub may log visitor IP addresses and related technical information for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a> for details.</p>
+  </section>
+  <section><h2>9. Updates</h2>
+    <p>This policy will be reviewed against the implemented data flows and retention settings before production use and updated if the permissions, services, or data handling practices change. Questions and concerns can be sent to <a href="mailto:spinn2046@gmail.com">spinn2046@gmail.com</a>.</p>
+    <p><a href="./">Return to the project homepage</a></p>
+  </section>
+</article>
+</main>
+<footer><div class="wrap"><span>roes_ekartoteka · Independent private automation</span><a href="mailto:spinn2046@gmail.com">Support and privacy contact</a></div></footer>
+</body>
+</html>
