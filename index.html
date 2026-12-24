@@ -14,7 +14,7 @@
   <p class="eyebrow">Project information</p>
   <h1 id="heading">Apartment administration fee automation</h1>
   <p class="lead"><strong>roes_ekartoteka</strong> is a private, independently maintained software project for managing apartment administration fee notifications. It is being developed to retrieve accounting information and deliver monthly emails from the authorized Gmail accounts.</p>
-  <p>The application is intended for a small, defined group of authorized apartment managers. It is not a public registration service, banking application, or official product of the building manager or accounting portal.</p>
+  <p>This is a private, family-use automation, under development for the maintainer and a small group of consenting family and household members managing their own or family-managed apartments. It is not available for public registration, commercial customer onboarding, or third-party mailbox access. Tenants may receive administration fee notifications, but are not application users and are never asked to authorize access to their Gmail accounts. The project is not a banking application or an official product of the building manager or accounting portal.</p>
   <a class="button" href="privacy.html">Read the privacy policy</a>
 </section>
 <section class="section" aria-labelledby="features">
@@ -29,8 +29,8 @@
 <section class="section" aria-labelledby="authorization">
   <h2 id="authorization">Google account authorization</h2>
   <p>The initial release is designed to request two Gmail permissions from consenting account holders: sending email (<code>gmail.send</code>) and inspecting limited message metadata (<code>gmail.metadata</code>) to reconcile uncertain deliveries. It does not need existing email bodies, attachments, bank account access or bank transfers.</p>
-  <p>The Google Cloud project currently also lists permissions for managing or creating labels, sending mail to oneself, creating and managing drafts, modifying mailbox contents, and inserting messages. These are registered permissions, not confirmation that they have been granted to the application or used. The additional permissions are not required for the initial release, and the application is not designed to request them without a specific, disclosed feature and a new authorization where needed.</p>
-  <p>Google authorization is separate from this informational website; there is no sign-in form here. See the <a href="privacy.html#google-permissions">complete scope inventory in the privacy policy</a> for the distinction between the permissions registered in the project and those the initial release plans to use.</p>
+  <p>The project is a work in progress. Four other Gmail scopes are currently registered in Google Cloud for possible future features: dedicated automation labels, creating those labels, narrowly scoped messages to the sender's own account, and creating unsent notification drafts. These features are not implemented or required for the initial release. The application will use only the minimum permissions that are actually necessary and supported for each implemented feature, with the account holder's informed authorization. Redundant scopes will not be requested.</p>
+  <p>Google authorization is separate from this informational website; there is no sign-in or registration form here. Only specifically designated, consenting family account holders are intended to authorize the application. See the <a href="privacy.html#google-permissions">complete scope inventory in the privacy policy</a> for the distinction between the permissions registered in the project and those planned for the initial release.</p>
 </section>
 <section class="section" aria-labelledby="contact">
   <h2 id="contact">Contact</h2>
